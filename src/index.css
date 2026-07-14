@@ -1,0 +1,169 @@
+/**
+ * MV Cleaning Services — Web (Marketing Site)
+ * Global styles + design system utilities
+ * Font loaded via <link> in index.html (not @import — avoids render-blocking).
+ */
+
+/* Design tokens — single source of truth */
+@import './tokens.css';
+
+/* ── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  font-weight: var(--text-body-w);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }
+ul, ol { list-style: none; }
+
+#root { min-height: 100vh; display: flex; flex-direction: column; color-scheme: light; }
+
+/* ── Typography utilities ────────────────────────────────────────── */
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, var(--text-display-size));
+  line-height: 1.15;
+  font-weight: var(--text-display-w);
+  letter-spacing: -0.03em;
+}
+.text-h1 { font-family: var(--font-display); font-size: var(--text-h1-size); line-height: var(--text-h1-lh); font-weight: var(--text-h1-w); letter-spacing: -0.02em; }
+.text-h2 { font-family: var(--font-display); font-size: var(--text-h2-size); line-height: var(--text-h2-lh); font-weight: var(--text-h2-w); letter-spacing: -0.01em; }
+.text-h3 { font-size: var(--text-h3-size); line-height: var(--text-h3-lh); font-weight: var(--text-h3-w); }
+.text-h4 { font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: var(--text-h4-w); }
+.text-body-lg { font-size: var(--text-body-lg-size); line-height: var(--text-body-lg-lh); }
+.text-body { font-size: var(--text-body-size); line-height: var(--text-body-lh); }
+.text-sm { font-size: var(--text-sm-size); line-height: var(--text-sm-lh); }
+.text-caption { font-size: var(--text-caption-size); line-height: var(--text-caption-lh); font-weight: var(--text-caption-w); }
+.text-overline {
+  font-size: var(--text-overline-size);
+  line-height: var(--text-overline-lh);
+  font-weight: var(--text-overline-w);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.text-4xl { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.text-2xl { font-family: var(--font-display); font-size: clamp(20px, 3vw, 28px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.text-lg { font-size: 18px; line-height: 1.6; }
+
+/* ── Color utilities ─────────────────────────────────────────────── */
+.text-primary   { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted     { color: var(--color-text-muted); }
+.text-brand     { color: var(--color-primary-600); }
+.text-accent    { color: var(--color-accent-500); }
+.text-success   { color: var(--color-success); }
+.text-error     { color: var(--color-error); }
+.text-primary-800 { color: var(--color-primary-800); }
+.text-primary-600 { color: var(--color-primary-600); }
+
+.bg-surface-subtle { background: var(--color-slate-50); }
+
+/* ── Layout utilities ────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section { padding-block: var(--space-16); }
+.section-sm { padding-block: var(--space-10); }
+.section-lg { padding-block: var(--space-20); }
+
+.grid-auto { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid-2 { display: grid; gap: var(--space-6); grid-template-columns: repeat(2, 1fr); }
+.grid-3 { display: grid; gap: var(--space-6); grid-template-columns: repeat(3, 1fr); }
+.grid-4 { display: grid; gap: var(--space-6); grid-template-columns: repeat(4, 1fr); }
+
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+
+/* ── Card utility ────────────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Scroll reveal animations ────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity var(--duration-slower) var(--ease-entrance),
+              transform var(--duration-slower) var(--ease-entrance);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.reveal-stagger > .reveal:nth-child(2) { transition-delay: 80ms; }
+.reveal-stagger > .reveal:nth-child(3) { transition-delay: 160ms; }
+.reveal-stagger > .reveal:nth-child(4) { transition-delay: 240ms; }
+.reveal-stagger > .reveal:nth-child(5) { transition-delay: 320ms; }
+.reveal-stagger > .reveal:nth-child(6) { transition-delay: 400ms; }
+
+/* ── Skeleton loaders ────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-slate-100) 25%, var(--color-slate-200) 50%, var(--color-slate-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+.skeleton-text { height: 16px; border-radius: var(--radius-sm); }
+.skeleton-text-lg { height: 24px; border-radius: var(--radius-sm); }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Focus visible (accessibility gate) ─────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Responsive breakpoints ─────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .section { padding-block: var(--space-10); }
+  .section-lg { padding-block: var(--space-12); }
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .section { padding-block: var(--space-8); }
+  :root { --container-pad: var(--space-4); }
+}
